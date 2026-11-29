@@ -1,5 +1,4 @@
-"""Pytest fixtures: build an isolated temporary database for the test session."""
-
+"""Pytest fixtures: build an isolated temporary database for the test session"""
 import pytest
 from app import load_data
 
@@ -11,6 +10,7 @@ def test_database(tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setenv("NEPSE_DB", str(folder / "test.db"))
     mp.delenv("ANTHROPIC_API_KEY", raising=False)
+    mp.delenv("GEMINI_API_KEY", raising=False)
     load_data.load("data")
     yield
     mp.undo()
